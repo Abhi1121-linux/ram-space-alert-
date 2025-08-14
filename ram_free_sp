@@ -1,0 +1,18 @@
+#!/bin/bash
+
+#This script is used to check if ram space is sufficent or not and will give error if it goes under 500 m 
+
+#This cmd will show the total free space 
+FREE_SPACE=$( free -mt | grep "Total" | awk '{print $4}' )
+
+TH=500
+
+#Now we will if condition to give us a error if it goes under TH
+
+if [[ $FREE_SPACE -lt $TH ]]
+then 
+echo " The memory usage is high $FREE_SPACE "
+else	
+echo " Everything is working well "
+echo " The total RAM usage is $FREE_SPACE M "
+fi
